@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { services } from "../data/content.js";
-import { FiMonitor, FiShoppingCart, FiCpu, FiTool, FiBriefcase, FiCompass } from "react-icons/fi";
+import { FiCpu, FiBarChart2, FiDatabase, FiEye, FiGlobe } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,12 +19,12 @@ function isColorLight(hex) {
 function ServiceCard({ s, refCb, className }) {
   // Select icon
   let Icon = FiCpu;
-  if (s.tag === "Corporate") Icon = FiBriefcase;
-  if (s.tag === "SaaS") Icon = FiMonitor;
-  if (s.tag === "Retail") Icon = FiShoppingCart;
-  if (s.tag === "App") Icon = FiCpu;
-  if (s.tag === "Creative") Icon = FiCompass;
-  if (s.tag === "Design") Icon = FiTool;
+  if (s.tag === "AI") Icon = FiCpu;
+  if (s.tag === "Data") Icon = FiBarChart2;
+  if (s.tag === "App") Icon = FiDatabase;
+  if (s.tag === "ML") Icon = FiCpu;
+  if (s.tag === "Vision") Icon = FiEye;
+  if (s.tag === "Web") Icon = FiGlobe;
 
   // Split title into lines
   const words = s.title.split(" ");
@@ -36,18 +36,19 @@ function ServiceCard({ s, refCb, className }) {
 
   // Mockup Graphics for screen
   let screenGraphic = null;
-  if (s.tag === "App") {
+  if (s.tag === "AI") {
     screenGraphic = (
       <div className="p-2 md:p-3 font-mono text-[5px] md:text-[6px] text-zinc-400 flex flex-col gap-0.5 md:gap-1 leading-normal">
-        <div className="text-zinc-650">&lt;div className="app"&gt;</div>
-        <div className="pl-2 text-emerald-455">const [data, setData] = useState();</div>
-        <div className="pl-2 text-blue-405">useEffect(() =&gt; &#123;</div>
-        <div className="pl-4 text-yolk">fetch("/api/v1/data")</div>
-        <div className="pl-6 text-zinc-550">.then(res =&gt; res.json())</div>
-        <div className="pl-2 text-blue-405">&#125;, []);</div>
+        <div className="text-zinc-550"># AI Application</div>
+        <div className="text-emerald-450">from openai import OpenAI</div>
+        <div className="text-blue-400">client = OpenAI()</div>
+        <div className="text-yolk">response = client.chat.completions.create(</div>
+        <div className="pl-2 text-zinc-400">model="gpt-4o",</div>
+        <div className="pl-2 text-zinc-400">messages=[&#123;"role": "user", "content": "..."&#125;]</div>
+        <div className="text-yolk">)</div>
       </div>
     );
-  } else if (s.tag === "SaaS") {
+  } else if (s.tag === "Data") {
     screenGraphic = (
       <div className="p-2 flex flex-col gap-1 md:gap-2 h-full justify-between">
         <div className="grid grid-cols-3 gap-0.5 md:gap-1">
@@ -67,49 +68,46 @@ function ServiceCard({ s, refCb, className }) {
         </div>
       </div>
     );
-  } else if (s.tag === "Retail") {
+  } else if (s.tag === "App") {
     screenGraphic = (
-      <div className="p-1.5 flex flex-col gap-1 md:gap-2 h-full justify-between">
-        <div className="flex justify-between items-center bg-white/10 p-0.5 md:p-1 rounded-sm">
-          <div className="w-6 h-0.5 bg-white/40 rounded-sm" />
-          <div className="text-[5px] md:text-[7px] text-white">🛒</div>
-        </div>
-        <div className="grid grid-cols-2 gap-1 md:gap-1.5">
-          {[...Array(2)].map((_, idx) => (
-            <div key={idx} className="bg-white/5 rounded-sm p-0.5 md:p-1 border border-white/10 flex flex-col gap-0.5 md:gap-1">
-              <div className="w-full h-5 md:h-8 bg-white/10 rounded-sm flex items-center justify-center text-[7px] md:text-[10px]">👜</div>
-              <div className="w-6 h-0.5 bg-white/65 rounded-sm" />
-              <div className="w-3 h-0.5 bg-yolk rounded-sm" />
-            </div>
-          ))}
-        </div>
+      <div className="p-2 md:p-3 font-mono text-[5px] md:text-[6px] text-zinc-400 flex flex-col gap-0.5 md:gap-1 leading-normal">
+        <div className="text-zinc-650">&lt;div className="app"&gt;</div>
+        <div className="pl-2 text-emerald-455">const [data, setData] = useState();</div>
+        <div className="pl-2 text-blue-405">useEffect(() =&gt; &#123;</div>
+        <div className="pl-4 text-yolk">fetch("/api/v1/data")</div>
+        <div className="pl-6 text-zinc-550">.then(res =&gt; res.json())</div>
+        <div className="pl-2 text-blue-405">&#125;, []);</div>
       </div>
     );
-  } else if (s.tag === "Creative") {
+  } else if (s.tag === "ML") {
+    screenGraphic = (
+      <div className="p-2 md:p-3 font-mono text-[5px] md:text-[6px] text-zinc-400 flex flex-col gap-0.5 md:gap-1 leading-normal">
+        <div className="text-zinc-550"># Train ML Model</div>
+        <div className="text-emerald-450">from sklearn.ensemble import RFC</div>
+        <div className="text-blue-400">model = RandomForestClassifier()</div>
+        <div className="text-blue-400">model.fit(X_train, y_train)</div>
+        <div className="text-yolk">preds = model.predict(X_test)</div>
+        <div className="text-emerald-450">print(accuracy_score(y_test, preds))</div>
+      </div>
+    );
+  } else if (s.tag === "Vision") {
     screenGraphic = (
       <div className="p-1.5 flex flex-col gap-1 md:gap-2 h-full justify-between bg-gradient-to-br from-zinc-900 to-black">
         <div className="w-full flex flex-col items-center justify-center h-12 md:h-20 relative">
-          <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border border-white/20 bg-zinc-800" />
-          <div className="w-8 h-0.5 md:w-12 md:h-1 bg-white/80 rounded-sm mt-1.5" />
-          <div className="w-5 h-0.5 bg-white/40 rounded-sm mt-0.5" />
+          <div className="w-8 h-8 md:w-12 md:h-12 rounded-lg border-2 border-dashed border-emerald-500 flex items-center justify-center relative">
+            <div className="absolute top-0 left-0 -translate-x-1 -translate-y-1 w-2 h-2 bg-emerald-500" />
+            <div className="absolute top-0 right-0 translate-x-1 -translate-y-1 w-2 h-2 bg-emerald-500" />
+            <div className="absolute bottom-0 left-0 -translate-x-1 translate-y-1 w-2 h-2 bg-emerald-500" />
+            <div className="absolute bottom-0 right-0 translate-x-1 translate-y-1 w-2 h-2 bg-emerald-500" />
+            <span className="text-[6px] md:text-[8px] text-emerald-450 font-bold bg-zinc-950 px-1 rounded-sm">OBJECT: 98%</span>
+          </div>
         </div>
-        <div className="flex gap-0.5 md:gap-1 justify-center">
-          <div className="w-2 h-2 rounded-full bg-yolk/80" />
-          <div className="w-2 h-2 rounded-full bg-white/20" />
-          <div className="w-2 h-2 rounded-full bg-white/20" />
-        </div>
-      </div>
-    );
-  } else if (s.tag === "Design") {
-    screenGraphic = (
-      <div className="p-1.5 flex flex-col gap-1 md:gap-2 h-full justify-between">
-        <div className="grid grid-cols-2 gap-1 h-full items-center">
-          <div className="bg-red-500/10 border border-red-500/20 rounded-sm h-16 md:h-24 flex items-center justify-center text-[5px] md:text-[7px] text-red-500 font-mono">OLD</div>
-          <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-sm h-16 md:h-24 flex items-center justify-center text-[5px] md:text-[7px] text-emerald-500 font-mono font-bold">NEW ★</div>
+        <div className="w-full py-0.5 bg-emerald-500/25 text-emerald-450 text-[4px] md:text-[5px] font-mono text-center rounded-sm">
+          [CAMERA STREAM: ACTIVE]
         </div>
       </div>
     );
-  } else if (s.tag === "Corporate") {
+  } else if (s.tag === "Web") {
     screenGraphic = (
       <div className="p-1.5 flex flex-col gap-1 md:gap-2 h-full justify-between">
         <div className="flex justify-between items-center">
@@ -130,12 +128,12 @@ function ServiceCard({ s, refCb, className }) {
 
   // Button text
   let btnText = "Let's build this";
+  if (s.tag === "AI") btnText = "Build AI Solution";
+  if (s.tag === "Data") btnText = "Analyze Your Data";
   if (s.tag === "App") btnText = "Build Custom Web App";
-  if (s.tag === "SaaS") btnText = "Build Custom Dashboard";
-  if (s.tag === "Retail") btnText = "Setup E-Commerce Store";
-  if (s.tag === "Creative") btnText = "Design Personal Portfolio";
-  if (s.tag === "Design") btnText = "Redesign & Upgrade Site";
-  if (s.tag === "Corporate") btnText = "Build Business Site";
+  if (s.tag === "ML") btnText = "Train ML Model";
+  if (s.tag === "Vision") btnText = "Build Vision System";
+  if (s.tag === "Web") btnText = "Build Modern Website";
 
   return (
     <div
