@@ -37,7 +37,7 @@ export default function Projects() {
     <section
       id="portfolio"
       ref={sectionRef}
-      className="relative bg-paper text-zinc-900 py-20 sm:py-28 md:py-36 px-5 sm:px-6 md:px-12 overflow-hidden"
+      className="relative bg-paper text-zinc-900 py-14 sm:py-20 md:py-36 px-5 sm:px-6 md:px-12 overflow-hidden"
     >
       {/* Background Watermark */}
       <h2
@@ -50,15 +50,15 @@ export default function Projects() {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-16">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.28em] text-zinc-500 block mb-3 md:mb-4">
               - FEATURED WORK
             </span>
-            <h3 className="font-display text-4xl sm:text-6xl md:text-8xl font-black uppercase leading-[0.85] tracking-tighter">
+            <h3 className="font-display text-5xl sm:text-6xl md:text-8xl font-black uppercase leading-[0.88] tracking-tighter">
               SELECTED
               <br />
-              <span className="text-transparent [-webkit-text-stroke:1.5px_#0a0a0a] md:[-webkit-text-stroke:2.5px_#0a0a0a]">
+              <span className="text-transparent [-webkit-text-stroke:1.8px_#0a0a0a] md:[-webkit-text-stroke:2.5px_#0a0a0a]">
                 PROJECTS
               </span>
             </h3>
@@ -67,7 +67,7 @@ export default function Projects() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="self-start md:self-auto mt-6 md:mt-0 px-6 py-3 rounded-full bg-yolk text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:bg-yolklight transition-all shadow-md"
+            className="self-start md:self-auto mt-5 md:mt-0 px-6 py-3 rounded-full bg-yolk text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:bg-yolklight transition-all shadow-md"
           >
             View GitHub <FiArrowUpRight size={14} />
           </a>
@@ -82,14 +82,14 @@ export default function Projects() {
 
         {/* mobile carousel */}
         <div className="md:hidden">
-          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory hidden-scrollbar -mx-5 sm:-mx-6 px-5 sm:px-6 pb-4">
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory hidden-scrollbar -mx-5 sm:-mx-6 px-[6vw] pb-4">
             {projects.map((p) => (
-              <div key={p.title} className="snap-center shrink-0 w-[84vw] max-w-[340px]">
+              <div key={p.title} className="snap-center shrink-0 w-[88vw] max-w-[360px]">
                 <ProjectCard project={p} />
               </div>
             ))}
           </div>
-          <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-zinc-500 text-center mt-2">
+          <p className="font-mono-tag text-[11px] uppercase tracking-[0.25em] text-zinc-500 text-center mt-2">
             ← Swipe to explore →
           </p>
         </div>
@@ -135,13 +135,13 @@ function ProjectCard({ project, refCb }) {
       target="_blank"
       rel="noreferrer"
       ref={refCb}
-      className="group relative rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 h-[400px] sm:h-[430px] md:h-[460px] flex flex-col justify-between overflow-hidden hover:-translate-y-1.5 transition-all duration-300"
+      className="group relative rounded-[28px] p-6 sm:p-7 h-[395px] sm:h-[430px] md:h-[460px] flex flex-col justify-between overflow-hidden hover:-translate-y-1.5 transition-all duration-300"
       style={{
-        background: "rgba(12,12,14,0.55)",
+        background: "rgba(15,15,18,0.92)",
         backdropFilter: "blur(18px)",
         WebkitBackdropFilter: "blur(18px)",
-        border: "1px solid rgba(255,255,255,0.07)",
-        boxShadow: `0 8px 32px rgba(0,0,0,0.35), inset 0 0 60px ${accent}0d`,
+        border: "1px solid rgba(255,255,255,0.1)",
+        boxShadow: `0 16px 36px rgba(0,0,0,0.28), inset 0 0 60px ${accent}18`,
       }}
     >
       {/* Top-left colour tint that bleeds with the backdrop */}
@@ -167,26 +167,26 @@ function ProjectCard({ project, refCb }) {
         </div>
 
         {/* Title & Description */}
-        <h4 className="font-display text-2xl font-bold text-white tracking-tight">{project.title}</h4>
-        <p className="text-zinc-400 text-xs mt-3 leading-relaxed">{project.description}</p>
+        <h4 className="font-display text-[26px] md:text-2xl font-bold text-white tracking-tight leading-snug">{project.title}</h4>
+        <p className="text-zinc-300 md:text-zinc-400 text-sm md:text-xs mt-3 leading-relaxed">{project.description}</p>
       </div>
 
       {/* Tech Stack at the bottom */}
-      <div className="relative z-10 pt-4 border-t border-white/[0.06] mt-4">
-        <div className="flex items-center justify-between mb-2">
-          <span className="font-mono-tag text-[9px] uppercase tracking-wider text-zinc-500">
+      <div className="relative z-10 pt-4 border-t border-white/[0.08] mt-4">
+        <div className="flex items-center justify-between mb-2.5">
+          <span className="font-mono-tag text-[10px] md:text-[9px] uppercase tracking-wider text-zinc-400">
             TECH STACK
           </span>
-          <span className="md:hidden font-mono-tag text-[9px] uppercase tracking-wider text-yolk flex items-center gap-1">
-            View <FiArrowUpRight size={11} />
+          <span className="md:hidden font-mono-tag text-[11px] uppercase tracking-wider text-yolk flex items-center gap-1">
+            View <FiArrowUpRight size={12} />
           </span>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2 md:gap-1.5">
           {project.tech.map((t) => (
             <span
               key={t}
-              className="text-zinc-300 text-[10px] px-2.5 py-0.5 rounded-full font-mono-tag"
-              style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.06)" }}
+              className="text-zinc-200 md:text-zinc-300 text-[11px] md:text-[10px] px-3 md:px-2.5 py-1 md:py-0.5 rounded-full font-mono-tag"
+              style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.08)" }}
             >
               {t}
             </span>

@@ -17,7 +17,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-yolk text-black overflow-hidden pt-16 pb-10 md:pt-20 md:pb-12">
+    <footer className="relative bg-yolk text-black overflow-hidden pt-12 pb-8 md:pt-20 md:pb-12">
       {/* layered marquee typography */}
       <div className="absolute inset-0 flex flex-col justify-center gap-6 pointer-events-none select-none">
         {[0, 1].map((row) => (
@@ -40,7 +40,7 @@ export default function Footer() {
         ))}
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 flex flex-col items-center gap-7 sm:gap-8 md:gap-10">
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 flex flex-col items-center gap-5 sm:gap-7 md:gap-10">
 
         {/* Floating CTA Buttons */}
         <div className="flex flex-wrap justify-center gap-3 sm:gap-4 items-center z-20">
@@ -66,16 +66,16 @@ export default function Footer() {
 
         {/* Branding header and Subtitle */}
         <div className="text-center z-10 flex flex-col items-center">
-          <h1 className="font-display font-black text-4xl sm:text-5xl md:text-7xl tracking-tighter leading-none text-black select-none">
+          <h1 className="font-display font-black text-5xl sm:text-6xl md:text-7xl tracking-tighter leading-none text-black select-none">
             akshay<span className="text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]">.ai</span>
           </h1>
-          <p className="font-mono text-[9px] md:text-[11px] font-bold uppercase tracking-[0.22em] sm:tracking-[0.25em] text-black/80 mt-3 sm:mt-4 max-w-md md:max-w-none">
+          <p className="font-mono text-[9px] sm:text-[10px] md:text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] md:tracking-[0.25em] text-black/80 mt-3 sm:mt-4 max-w-md md:max-w-none whitespace-nowrap">
             AI ENGINEER • DATA SCIENTIST • PYTHON DEVELOPER
           </p>
         </div>
 
         {/* Navigation links */}
-        <nav className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-10 font-display text-xs font-bold uppercase tracking-widest mt-1 sm:mt-2 z-20">
+        <nav className="flex flex-wrap justify-center gap-x-3.5 gap-y-2 sm:gap-6 md:gap-10 font-display text-[12px] sm:text-sm md:text-xs font-bold uppercase tracking-wider sm:tracking-widest mt-1 sm:mt-2 z-20">
           {navLinks.map((link) => (
             <button
               key={link}

@@ -159,19 +159,19 @@ function ServiceCard({ s, refCb, className }) {
 
         {/* Top title and icon */}
         <div>
-          <div className={`w-8 h-8 md:w-10 md:h-10 rounded-xl flex items-center justify-center ${
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
             isLight ? "bg-black/10" : "bg-white/10"
           }`}>
-            <Icon size={18} className={isLight ? "text-zinc-950" : "text-white"} />
+            <Icon size={20} className={isLight ? "text-zinc-950" : "text-white"} />
           </div>
           <div className="flex flex-col gap-1 mt-4 md:mt-5">
-            <h4 className="font-display text-xl md:text-2xl font-black uppercase leading-[1.1] tracking-tight max-w-[220px] md:max-w-[250px]">
+            <h4 className="font-display text-2xl font-black uppercase leading-[1.1] tracking-tight max-w-[260px]">
               {firstLine}
               <br />
               <span className={isLight ? "text-zinc-900" : "opacity-95"}>{secondLine}</span>
             </h4>
-            <p className={`text-[9px] md:text-[10px] leading-relaxed mt-1.5 md:mt-2 max-w-[200px] md:max-w-[220px] ${
-              isLight ? "text-zinc-700" : "text-white/70"
+            <p className={`text-xs md:text-[10px] leading-relaxed mt-2 max-w-[250px] ${
+              isLight ? "text-zinc-700" : "text-white/80"
             }`}>
               {s.description}
             </p>
@@ -179,30 +179,30 @@ function ServiceCard({ s, refCb, className }) {
         </div>
 
         {/* CSS Laptop Mockup */}
-        <div className="relative w-full flex flex-col items-center justify-center my-1.5 md:my-2 pointer-events-none select-none z-10">
+        <div className="relative w-full flex flex-col items-center justify-center my-2 pointer-events-none select-none z-10">
           {/* Screen */}
-          <div className="relative w-[155px] h-[95px] md:w-[230px] md:h-[135px] bg-zinc-900 rounded-t-xl p-0.5 md:p-1 border-t border-l border-r border-white/20 shadow-2xl flex items-center justify-center">
+          <div className="relative w-[205px] h-[125px] md:w-[230px] md:h-[135px] bg-zinc-900 rounded-t-xl p-1 border-t border-l border-r border-white/20 shadow-2xl flex items-center justify-center">
             <div className="w-full h-full rounded-lg bg-zinc-950 overflow-hidden relative border border-white/5">
               {screenGraphic}
             </div>
           </div>
           {/* Hinge */}
-          <div className="w-[28px] h-[2.5px] md:w-[45px] md:h-[4px] bg-zinc-800 rounded-b-sm" />
+          <div className="w-[36px] h-[3.5px] md:w-[45px] md:h-[4px] bg-zinc-800 rounded-b-sm" />
           {/* Base */}
-          <div className="w-[185px] h-[5px] md:w-[270px] md:h-[7px] bg-zinc-200 rounded-b-md relative shadow-md">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 md:w-10 h-[1px] md:h-[2px] bg-zinc-400/40 rounded-b-sm" />
+          <div className="w-[240px] h-[6px] md:w-[270px] md:h-[7px] bg-zinc-200 rounded-b-md relative shadow-md">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 md:w-10 h-[2px] bg-zinc-400/40 rounded-b-sm" />
           </div>
         </div>
 
         {/* Bottom CTA Button */}
-        <div className="w-full flex flex-col items-center gap-1 md:gap-1.5 mt-1.5 md:mt-2">
-          <button className={`w-full py-2 md:py-2.5 rounded-full font-bold uppercase tracking-wider text-[9px] md:text-[10px] shadow-md hover:scale-[1.02] active:scale-95 transition-all cursor-pointer ${
+        <div className="w-full flex flex-col items-center gap-1.5 mt-2">
+          <button className={`w-full py-3 md:py-2.5 rounded-full font-bold uppercase tracking-wider text-[11px] md:text-[10px] shadow-md hover:scale-[1.02] active:scale-95 transition-all cursor-pointer ${
             isLight ? "bg-zinc-950 text-white" : "bg-white text-zinc-950"
           }`}>
             {btnText}
           </button>
-          <span className={`font-mono text-[7px] md:text-[8px] tracking-wider lowercase ${
-            isLight ? "text-black/40" : "text-white/50"
+          <span className={`font-mono text-[9px] md:text-[8px] tracking-wider lowercase ${
+            isLight ? "text-black/45" : "text-white/55"
           }`}>
             akshay.ai/{s.tag.toLowerCase().replace(" ", "-")}
           </span>
@@ -345,11 +345,11 @@ export default function Service() {
     <section
       id="service"
       ref={sectionRef}
-      className="relative min-h-[100svh] md:h-screen w-full transition-colors duration-700 ease-out flex items-center overflow-hidden"
+      className="relative min-h-0 md:h-screen w-full transition-colors duration-700 ease-out flex flex-col md:flex-row items-center justify-center gap-5 md:gap-0 py-14 md:py-0 overflow-hidden"
     >
       <h2
-        className={`absolute font-display font-black uppercase select-none whitespace-nowrap pointer-events-none mix-blend-overlay left-[10vw] transition-colors duration-700 ${
-          isLightBg ? "text-black/[0.08]" : "text-white/[0.045]"
+        className={`absolute font-display font-black uppercase select-none whitespace-nowrap pointer-events-none mix-blend-overlay left-1/2 -translate-x-1/2 md:left-[10vw] md:translate-x-0 transition-colors duration-700 ${
+          isLightBg ? "text-black/[0.08]" : "text-white/[0.05]"
         }`}
         style={{ fontSize: "18vw" }}
         aria-hidden="true"
@@ -357,13 +357,13 @@ export default function Service() {
         SERVICES
       </h2>
 
-      <div className="absolute top-8 md:top-14 left-1/2 -translate-x-1/2 text-center z-20 w-full px-4">
+      <div className="relative md:absolute md:top-14 md:left-1/2 md:-translate-x-1/2 text-center z-20 w-full px-4">
         <span className={`font-mono-tag text-xs uppercase tracking-[0.3em] transition-colors duration-700 ${
           isLightBg ? "text-zinc-600" : "text-yolk"
         }`}>
           # services
         </span>
-        <h3 className={`font-display text-2xl md:text-4xl font-bold mt-1.5 transition-colors duration-700 ${
+        <h3 className={`font-display text-3xl md:text-4xl font-bold mt-1.5 transition-colors duration-700 ${
           isLightBg ? "text-zinc-950" : "text-white"
         }`}>
           What I Can Build
@@ -386,19 +386,19 @@ export default function Service() {
       <div
         ref={mobileTrackRef}
         onScroll={handleMobileScroll}
-        className="md:hidden absolute inset-0 flex items-center overflow-x-auto snap-x snap-mandatory hidden-scrollbar px-[10vw] gap-5 pt-24 pb-12"
+        className="md:hidden relative w-full flex items-center overflow-x-auto snap-x snap-mandatory hidden-scrollbar px-[6vw] gap-4 py-2 z-10"
       >
         {services.map((s) => (
           <ServiceCard
             key={s.title}
             s={s}
-            className="snap-center shrink-0 w-[82vw] max-w-[320px] h-[410px]"
+            className="snap-center shrink-0 w-[88vw] max-w-[350px] h-[430px] sm:h-[460px]"
           />
         ))}
       </div>
 
       {/* Mobile pagination dots */}
-      <div className="md:hidden absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+      <div className="md:hidden relative flex gap-2 z-20">
         {services.map((s, i) => (
           <span
             key={s.tag}

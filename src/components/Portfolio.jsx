@@ -43,7 +43,7 @@ export default function Portfolio() {
       id="home"
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-[100svh] w-full overflow-hidden flex flex-col items-center justify-center transition-colors duration-700 ease-out md:cursor-crosshair animate-fade-in px-4"
+      className="relative min-h-[82svh] md:min-h-[100svh] w-full overflow-hidden flex flex-col items-center justify-center transition-colors duration-700 ease-out md:cursor-crosshair animate-fade-in px-4 pt-24 pb-20 md:py-0"
       style={{ backgroundColor: bg }}
     >
 
@@ -62,7 +62,7 @@ export default function Portfolio() {
       {/* Center content (Crop box & showcase info) */}
       <div className="relative z-10 flex flex-col items-center animate-scale-in">
         {/* Crop Box with handles */}
-        <div className="relative border border-dashed border-black/35 p-2.5 sm:p-3 w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] md:w-[320px] md:h-[320px] flex items-center justify-center group">
+        <div className="relative border border-dashed border-black/35 p-3 w-[285px] h-[285px] sm:w-[310px] sm:h-[310px] md:w-[320px] md:h-[320px] flex items-center justify-center group">
           {/* Resize handles - 8 points */}
           {/* Corners */}
           <div className="w-2.5 h-2.5 bg-white border border-blue-500 rounded-[1px] absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 z-20 shadow-[0_1px_3px_rgba(0,0,0,0.1)]" />
@@ -93,11 +93,11 @@ export default function Portfolio() {
         </div>
 
         {/* Creative Showcase Subtitle */}
-        <div className="mt-6 text-center select-none">
-          <span className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.3em] text-black/60 block">
+        <div className="mt-7 text-center select-none">
+          <span className="font-mono text-[10px] md:text-[10px] uppercase tracking-[0.3em] text-black/65 block">
             — CREATIVE SHOWCASE —
           </span>
-          <span className="font-display font-medium text-xs md:text-sm tracking-wider text-black/85 block mt-2">
+          <span className="font-display font-semibold text-base md:text-sm tracking-wide text-black/90 block mt-2">
             Akshay Vinod T - AI Engineer
           </span>
         </div>
@@ -111,13 +111,13 @@ export default function Portfolio() {
       />
 
       {/* Color selector at the bottom */}
-      <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex gap-2.5 sm:gap-3.5 z-30">
+      <div className="absolute bottom-7 sm:bottom-8 left-1/2 -translate-x-1/2 flex gap-3 sm:gap-3.5 z-30">
         {Object.entries(colors).map(([name, hex]) => (
           <button
             key={name}
             aria-label={`Switch background to ${name}`}
             onClick={() => setBg(hex)}
-            className={`w-7 h-7 sm:w-6 sm:h-6 rounded-full transition-all duration-300 ${
+            className={`w-8 h-8 sm:w-6 sm:h-6 rounded-full transition-all duration-300 ${
               bg === hex
                 ? "border-2 border-white scale-110 shadow-md"
                 : "hover:scale-110 border border-black/15 opacity-85 hover:opacity-100"

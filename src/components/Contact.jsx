@@ -30,27 +30,26 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative min-h-[100svh] w-full bg-ink rounded-t-[28px] sm:rounded-t-[40px] flex items-center justify-center px-5 sm:px-6 py-20 sm:py-24 overflow-hidden"
+      className="relative min-h-0 md:min-h-screen w-full bg-ink rounded-t-[28px] sm:rounded-t-[40px] flex items-center justify-center px-5 sm:px-6 py-14 sm:py-16 md:py-24 overflow-hidden"
     >
       <h2
-        className="absolute font-display font-black uppercase text-white/[0.03] select-none text-center leading-none"
-        style={{ fontSize: "25vw" }}
+        className="absolute font-display font-black uppercase text-white/[0.03] select-none text-center leading-none whitespace-nowrap pointer-events-none text-[18vw] sm:text-[22vw] md:text-[25vw]"
         aria-hidden="true"
       >
         CONNECT
       </h2>
 
-      <div className="relative z-10 w-full max-w-2xl flex flex-col items-center gap-8 sm:gap-10">
+      <div className="relative z-10 w-full max-w-2xl flex flex-col items-center gap-6 md:gap-10">
         <div className="text-center">
           <span className="font-mono-tag text-xs uppercase tracking-[0.3em] text-yolk">
             # contact
           </span>
-          <h3 className="font-display font-black uppercase text-white text-5xl sm:text-[12vw] md:text-[8vw] leading-none tracking-tight mt-2">
+          <h3 className="font-display font-black uppercase text-white text-[14vw] sm:text-[12vw] md:text-[8vw] leading-none tracking-tight mt-2">
             Let's Talk
           </h3>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+        <div className="flex flex-wrap justify-center gap-4">
           {socials.map(({ icon: Icon, href, label }) => (
             <a
               key={label}
@@ -58,14 +57,14 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               aria-label={label}
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-white flex items-center justify-center text-white transition-all duration-500 hover:bg-white hover:text-black hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-105"
+              className="w-12 h-12 rounded-full border-2 border-white flex items-center justify-center text-white transition-all duration-500 hover:bg-white hover:text-black hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-105"
             >
-              <Icon size={18} />
+              <Icon size={20} />
             </a>
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4 mt-2 sm:mt-4">
+        <form onSubmit={handleSubmit} className="w-full flex flex-col gap-3.5 md:gap-4 mt-0 md:mt-4">
           <div>
             <input
               placeholder="Your Name"
@@ -94,11 +93,11 @@ export default function Contact() {
           </div>
           <button
             type="submit"
-            className="mt-2 py-4 rounded-xl bg-white text-black font-semibold uppercase tracking-widest text-xs hover:bg-zinc-200 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all"
+            className="mt-2 py-4 rounded-xl bg-white text-black font-bold uppercase tracking-widest text-sm md:text-xs hover:bg-zinc-200 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all"
           >
             Send via WhatsApp
           </button>
-          <p className="text-center text-zinc-500 text-xs font-mono-tag mt-1">
+          <p className="text-center text-zinc-400 text-sm md:text-xs font-mono-tag mt-1">
             or email {profile.email}
           </p>
         </form>
