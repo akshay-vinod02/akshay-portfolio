@@ -48,7 +48,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="bg-zinc-950 text-white font-body selection:bg-yolk/40">
+    <div className="bg-zinc-950 text-white font-body selection:bg-yolk/40 overflow-x-clip">
       <Navbar />
       <Portfolio />
       <Hero />

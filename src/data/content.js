@@ -51,39 +51,39 @@ export const projects = [
 
 export const services = [
   {
-    title: "AI Solutions",
-    tag: "AI",
-    color: "#8b5cf6",
-    description: "Designing AI-powered systems such as chatbots, automation tools, and intelligent applications for real-world use cases.",
-  },
-  {
-    title: "Data Analytics",
-    tag: "Data",
-    color: "#10b981",
-    description: "Analyzing complex data and transforming it into actionable insights through visualization and predictive analysis.",
-  },
-  {
-    title: "Full Stack Development",
-    tag: "App",
-    color: "#ff4500",
-    description: "Building responsive and scalable web applications with modern frontend frameworks and robust backend systems.",
-  },
-  {
-    title: "Machine Learning",
-    tag: "ML",
-    color: "#3b82f6",
-    description: "Developing and deploying machine learning models for prediction, classification, and intelligent decision-making.",
-  },
-  {
-    title: "Computer Vision",
-    tag: "Vision",
-    color: "#008080",
-    description: "Creating vision-based solutions for image analysis, OCR, object detection, and visual intelligence applications.",
-  },
-  {
-    title: "Web Development",
-    tag: "Web",
+    title: "Business Website",
+    tag: "Corporate",
     color: "#648c11",
-    description: "Designing modern websites with clean UI, smooth interactions, and seamless user experience across all devices.",
+    description: "Corporate websites optimized for conversion and premium branding.",
+  },
+  {
+    title: "Admin Dashboard",
+    tag: "SaaS",
+    color: "#ff4500",
+    description: "Advanced dashboards with analytics and data visualization.",
+  },
+  {
+    title: "E-Commerce Store",
+    tag: "Retail",
+    color: "#000080",
+    description: "Luxury online shopping experiences with seamless checkout.",
+  },
+  {
+    title: "Full Stack Web App",
+    tag: "App",
+    color: "#ff0000",
+    description: "Scalable web applications with powerful backend systems.",
+  },
+  {
+    title: "Portfolio Website",
+    tag: "Creative",
+    color: "#fff000",
+    description: "High-end portfolio experiences for creators and agencies.",
+  },
+  {
+    title: "Website Redesign",
+    tag: "Design",
+    color: "#f5f5f5",
+    description: "Modern redesigns with immersive animations and premium UI.",
   },
 ];

@@ -39,7 +39,7 @@ export default function Welcome() {
   return (
     <section id="about" ref={sectionRef} className="relative bg-zinc-950 overflow-hidden">
       {/* screen 1: welcome typography */}
-      <div className="relative h-screen flex flex-col items-center justify-center text-center px-6">
+      <div className="relative min-h-[80svh] md:h-screen py-20 md:py-0 flex flex-col items-center justify-center text-center px-5 sm:px-6">
         <h2
           ref={textRef}
           className="absolute font-display font-black uppercase text-white leading-none select-none"
@@ -66,12 +66,12 @@ export default function Welcome() {
       </div>
 
       {/* screen 2: testimonial marquees */}
-      <div className="relative py-24 flex flex-col gap-8 border-t border-white/5">
-        <div className="text-center mb-6">
+      <div className="relative py-16 sm:py-24 flex flex-col gap-6 sm:gap-8 border-t border-white/5">
+        <div className="text-center mb-4 sm:mb-6 px-4">
           <span className="font-mono-tag text-xs uppercase tracking-[0.3em] text-yolk">
             # client_love
           </span>
-          <h3 className="font-display text-3xl md:text-4xl font-bold text-white mt-2">
+          <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">
             What people are saying
           </h3>
         </div>
@@ -88,13 +88,13 @@ function MarqueeRow({ items, direction, speed }) {
   return (
     <div className="overflow-hidden hidden-scrollbar">
       <div
-        className={`flex gap-6 w-max ${direction === "left" ? "marquee-left" : "marquee-right"}`}
+        className={`flex gap-4 sm:gap-6 w-max ${direction === "left" ? "marquee-left" : "marquee-right"}`}
         style={{ animationDuration: speed }}
       >
         {doubled.map((t, i) => (
           <div
             key={i}
-            className="w-[280px] shrink-0 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm px-6 py-5 hover:border-white/20 transition-colors"
+            className="w-[240px] sm:w-[280px] shrink-0 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm px-4 sm:px-6 py-4 sm:py-5 hover:border-white/20 transition-colors"
           >
             <p className="text-sm text-zinc-300 leading-relaxed mb-4">"{t.text}"</p>
             <div className="flex items-center gap-3">

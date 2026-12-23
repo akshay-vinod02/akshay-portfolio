@@ -1,6 +1,5 @@
 import { profile } from "../data/content.js";
 import { FaWhatsapp, FaInstagram, FaLinkedinIn, FaGithub, FaEnvelope, FaLinkedin } from "react-icons/fa";
-import heroImg from "../assets/hero.jpg";
 
 const navLinks = ["Home", "About", "Portfolio", "Service", "Contact"];
 
@@ -18,7 +17,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-yolk text-black overflow-hidden pt-20 pb-12">
+    <footer className="relative bg-yolk text-black overflow-hidden pt-16 pb-10 md:pt-20 md:pb-12">
       {/* layered marquee typography */}
       <div className="absolute inset-0 flex flex-col justify-center gap-6 pointer-events-none select-none">
         {[0, 1].map((row) => (
@@ -41,26 +40,15 @@ export default function Footer() {
         ))}
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 flex flex-col items-center gap-8 md:gap-10">
-        
-        {/* Profile Picture */}
-        <div className="relative w-40 h-40 md:w-44 md:h-44 rounded-[36px] md:rounded-[42px] bg-zinc-950 p-2 md:p-2.5 flex items-center justify-center shadow-2xl z-20 group hover:scale-105 hover:shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-500 border border-black/10">
-          <div className="w-full h-full rounded-full border-2 border-white/95 overflow-hidden bg-zinc-900 relative">
-            <img
-              src={heroImg}
-              alt="Akshay Vinod T"
-              className="w-full h-full object-cover select-none pointer-events-none transition-transform duration-700 group-hover:scale-105"
-            />
-          </div>
-        </div>
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 flex flex-col items-center gap-7 sm:gap-8 md:gap-10">
 
         {/* Floating CTA Buttons */}
-        <div className="flex gap-4 items-center z-20">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 items-center z-20">
           <a
             href={profile.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="px-6 py-3.5 rounded-[18px] bg-[#2563eb] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg hover:scale-105 active:scale-95 transition-transform"
+            className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-[18px] bg-[#2563eb] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg hover:scale-105 active:scale-95 transition-transform"
           >
             <FaLinkedin size={15} />
             Follow
@@ -69,7 +57,7 @@ export default function Footer() {
             href={`https://wa.me/${profile.whatsapp}`}
             target="_blank"
             rel="noreferrer"
-            className="px-6 py-3.5 rounded-[18px] border border-black/25 bg-transparent text-black text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-black/5 active:scale-95 transition-all"
+            className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-[18px] border border-black/25 bg-transparent text-black text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-black/5 active:scale-95 transition-all"
           >
             <FaWhatsapp size={15} />
             Message
@@ -78,16 +66,16 @@ export default function Footer() {
 
         {/* Branding header and Subtitle */}
         <div className="text-center z-10 flex flex-col items-center">
-          <h1 className="font-display font-black text-5xl md:text-7xl tracking-tighter leading-none text-black select-none">
+          <h1 className="font-display font-black text-4xl sm:text-5xl md:text-7xl tracking-tighter leading-none text-black select-none">
             akshay<span className="text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]">.ai</span>
           </h1>
-          <p className="font-mono text-[9px] md:text-[11px] font-bold uppercase tracking-[0.25em] text-black/80 mt-4 max-w-md md:max-w-none">
+          <p className="font-mono text-[9px] md:text-[11px] font-bold uppercase tracking-[0.22em] sm:tracking-[0.25em] text-black/80 mt-3 sm:mt-4 max-w-md md:max-w-none">
             AI ENGINEER • DATA SCIENTIST • PYTHON DEVELOPER
           </p>
         </div>
 
         {/* Navigation links */}
-        <nav className="flex flex-wrap justify-center gap-6 md:gap-10 font-display text-xs font-bold uppercase tracking-widest mt-2 z-20">
+        <nav className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-10 font-display text-xs font-bold uppercase tracking-widest mt-1 sm:mt-2 z-20">
           {navLinks.map((link) => (
             <button
               key={link}
@@ -100,14 +88,14 @@ export default function Footer() {
         </nav>
 
         {/* Social circles */}
-        <div className="flex gap-4 items-center justify-center mt-2 z-20">
+        <div className="flex flex-wrap gap-3 sm:gap-4 items-center justify-center mt-1 sm:mt-2 z-20">
           {socials.map(({ icon: Icon, href }, i) => (
             <a
               key={i}
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="w-12 h-12 rounded-full bg-black/10 hover:bg-black/20 text-zinc-950 flex items-center justify-center hover:scale-110 transition-transform shadow-sm"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/10 hover:bg-black/20 text-zinc-950 flex items-center justify-center hover:scale-110 transition-transform shadow-sm"
             >
               <Icon size={16} />
             </a>

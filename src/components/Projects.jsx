@@ -37,7 +37,7 @@ export default function Projects() {
     <section
       id="portfolio"
       ref={sectionRef}
-      className="relative bg-paper text-zinc-900 py-28 md:py-36 px-6 md:px-12 overflow-hidden"
+      className="relative bg-paper text-zinc-900 py-20 sm:py-28 md:py-36 px-5 sm:px-6 md:px-12 overflow-hidden"
     >
       {/* Background Watermark */}
       <h2
@@ -50,15 +50,15 @@ export default function Projects() {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.28em] text-zinc-500 block mb-4">
+            <span className="font-mono text-xs uppercase tracking-[0.28em] text-zinc-500 block mb-3 md:mb-4">
               - FEATURED WORK
             </span>
-            <h3 className="font-display text-6xl md:text-8xl font-black uppercase leading-[0.85] tracking-tighter">
+            <h3 className="font-display text-4xl sm:text-6xl md:text-8xl font-black uppercase leading-[0.85] tracking-tighter">
               SELECTED
               <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "2.5px #0a0a0a" }}>
+              <span className="text-transparent [-webkit-text-stroke:1.5px_#0a0a0a] md:[-webkit-text-stroke:2.5px_#0a0a0a]">
                 PROJECTS
               </span>
             </h3>
@@ -67,7 +67,7 @@ export default function Projects() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 md:mt-0 px-6 py-3 rounded-full bg-yolk text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:bg-yolklight transition-all shadow-md"
+            className="self-start md:self-auto mt-6 md:mt-0 px-6 py-3 rounded-full bg-yolk text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:bg-yolklight transition-all shadow-md"
           >
             View GitHub <FiArrowUpRight size={14} />
           </a>
@@ -81,12 +81,17 @@ export default function Projects() {
         </div>
 
         {/* mobile carousel */}
-        <div className="md:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory hidden-scrollbar -mx-6 px-6 pb-4">
-          {projects.map((p) => (
-            <div key={p.title} className="snap-center shrink-0 w-[85vw]">
-              <ProjectCard project={p} />
-            </div>
-          ))}
+        <div className="md:hidden">
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory hidden-scrollbar -mx-5 sm:-mx-6 px-5 sm:px-6 pb-4">
+            {projects.map((p) => (
+              <div key={p.title} className="snap-center shrink-0 w-[84vw] max-w-[340px]">
+                <ProjectCard project={p} />
+              </div>
+            ))}
+          </div>
+          <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-zinc-500 text-center mt-2">
+            ← Swipe to explore →
+          </p>
         </div>
       </div>
     </section>
@@ -118,8 +123,8 @@ function ProjectCard({ project, refCb }) {
 
   // Get color styles for top left tag
   let tagColorClass = "text-yolk bg-yolk/10";
-  if (project.tag === "WEB APP") tagColorClass = "text-emerald-450 bg-emerald-500/10";
-  if (project.tag === "SECURITY") tagColorClass = "text-purple-450 bg-purple-500/10";
+  if (project.tag === "WEB APP") tagColorClass = "text-emerald-400 bg-emerald-500/10";
+  if (project.tag === "SECURITY") tagColorClass = "text-purple-400 bg-purple-500/10";
 
   // card colour accent (top-left glow)
   const accent = project.color;
@@ -130,7 +135,7 @@ function ProjectCard({ project, refCb }) {
       target="_blank"
       rel="noreferrer"
       ref={refCb}
-      className="group relative rounded-[28px] p-7 h-[460px] flex flex-col justify-between overflow-hidden hover:-translate-y-1.5 transition-all duration-300"
+      className="group relative rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 h-[400px] sm:h-[430px] md:h-[460px] flex flex-col justify-between overflow-hidden hover:-translate-y-1.5 transition-all duration-300"
       style={{
         background: "rgba(12,12,14,0.55)",
         backdropFilter: "blur(18px)",
@@ -168,9 +173,14 @@ function ProjectCard({ project, refCb }) {
 
       {/* Tech Stack at the bottom */}
       <div className="relative z-10 pt-4 border-t border-white/[0.06] mt-4">
-        <span className="font-mono-tag text-[9px] uppercase tracking-wider text-zinc-500 block mb-2">
-          TECH STACK
-        </span>
+        <div className="flex items-center justify-between mb-2">
+          <span className="font-mono-tag text-[9px] uppercase tracking-wider text-zinc-500">
+            TECH STACK
+          </span>
+          <span className="md:hidden font-mono-tag text-[9px] uppercase tracking-wider text-yolk flex items-center gap-1">
+            View <FiArrowUpRight size={11} />
+          </span>
+        </div>
         <div className="flex flex-wrap gap-1.5">
           {project.tech.map((t) => (
             <span

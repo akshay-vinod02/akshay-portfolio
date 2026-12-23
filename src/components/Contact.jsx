@@ -30,7 +30,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative min-h-screen w-full bg-ink rounded-t-[40px] flex items-center justify-center px-6 py-24 overflow-hidden"
+      className="relative min-h-[100svh] w-full bg-ink rounded-t-[28px] sm:rounded-t-[40px] flex items-center justify-center px-5 sm:px-6 py-20 sm:py-24 overflow-hidden"
     >
       <h2
         className="absolute font-display font-black uppercase text-white/[0.03] select-none text-center leading-none"
@@ -40,17 +40,17 @@ export default function Contact() {
         CONNECT
       </h2>
 
-      <div className="relative z-10 w-full max-w-2xl flex flex-col items-center gap-10">
+      <div className="relative z-10 w-full max-w-2xl flex flex-col items-center gap-8 sm:gap-10">
         <div className="text-center">
           <span className="font-mono-tag text-xs uppercase tracking-[0.3em] text-yolk">
             # contact
           </span>
-          <h3 className="font-display font-black uppercase text-white text-[12vw] md:text-[8vw] leading-none tracking-tight mt-2">
+          <h3 className="font-display font-black uppercase text-white text-5xl sm:text-[12vw] md:text-[8vw] leading-none tracking-tight mt-2">
             Let's Talk
           </h3>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-4">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
           {socials.map(({ icon: Icon, href, label }) => (
             <a
               key={label}
@@ -58,20 +58,20 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               aria-label={label}
-              className="w-12 h-12 rounded-full border-2 border-white flex items-center justify-center text-white transition-all duration-500 hover:bg-white hover:text-black hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-105"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-white flex items-center justify-center text-white transition-all duration-500 hover:bg-white hover:text-black hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-105"
             >
               <Icon size={18} />
             </a>
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4 mt-4">
+        <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4 mt-2 sm:mt-4">
           <div>
             <input
               placeholder="Your Name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-white/40 focus:border-white/50 outline-none transition"
+              className="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-4 sm:px-5 py-3.5 sm:py-4 text-base sm:text-sm text-white placeholder:text-white/40 focus:border-white/50 outline-none transition"
             />
             {errors.name && <p className="text-red-400 text-xs mt-1 font-mono-tag">{errors.name}</p>}
           </div>
@@ -80,7 +80,7 @@ export default function Contact() {
             placeholder="Your Email"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-white/40 focus:border-white/50 outline-none transition"
+            className="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-4 sm:px-5 py-3.5 sm:py-4 text-base sm:text-sm text-white placeholder:text-white/40 focus:border-white/50 outline-none transition"
           />
           <div>
             <textarea
@@ -88,7 +88,7 @@ export default function Contact() {
               rows={4}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-white/40 focus:border-white/50 outline-none transition resize-none"
+              className="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-4 sm:px-5 py-3.5 sm:py-4 text-base sm:text-sm text-white placeholder:text-white/40 focus:border-white/50 outline-none transition resize-none"
             />
             {errors.message && <p className="text-red-400 text-xs mt-1 font-mono-tag">{errors.message}</p>}
           </div>
